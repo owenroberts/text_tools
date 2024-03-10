@@ -120,7 +120,7 @@ for (let i = 0; i < lines.length; i++) {
 
 		// vbg often wrong, alert to vbg
 		if (tagged.map(t => t.tag).includes('VBG')) {
-			logger.color('yellow').log('Includes VBG');
+			logger.color('yellow').log('Includes VBG', tagged.filter(t => t.tag === 'VBG').length);
 		}
 
 		const acceptFullSentence = runWithoutInput ? 'y' :
@@ -171,7 +171,9 @@ function checkChanged(tagged) {
 			const changeTagPrompt = prompt('Use previous change? (default yes/ n no)', 'y');
 			if (changeTagPrompt === 'y') {
 				tagged[i].tag = newTag;
-				console.log('new tagged: ', taggedSentFromTagged(tagged));
+				// console.log('new tagged: ', taggedSentFromTagged(tagged));
+				logger.color('green').log('New Tagged > ').joint()
+					.color('white').log(taggedSentFromTagged(tagged));
 			}
 		}
  	}
