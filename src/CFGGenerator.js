@@ -7,12 +7,10 @@
 
 */
 
-if (typeof module !== 'undefined') {
-	const { coinFlip, choice, chance } = require('./cool.js');
-	const { Markov } = require('./Markov.js');
-}
+import { coinFlip, choice, chance } from '../../cool/cool.js';
+// import { Markov } from './Markov.js';
 
-function CFGGenerator(params) {
+export function CFGGenerator(params) {
 
 	if (!params) params = {};
 	let { cfgFiles, tagChance, filterChance, removeChance, callback } = params;
@@ -83,11 +81,9 @@ function CFGGenerator(params) {
 			this.isReady = true;
 			if (callback) callback();
 		}
-
-	}
+	};
 
 	function expand(gid, start, expansion, override, filter, prev) {
-		// console.log('expand', start, override)
 		if (override[start]) {
 			if (override[start].length > 0) {
 				let pick = choice(override[start]);
@@ -233,12 +229,4 @@ function CFGGenerator(params) {
 		// maybe can add tags directly to filter here ... 
 		return { text: formatSentence(result), tags: result };
 	};
-}
-
-if (typeof module !== 'undefined') {
-	module.exports = { CFGGenerator };
-}
-
-if (typeof window !== 'undefined') {
-	window.CFGGenerator = CFGGenerator;
 }

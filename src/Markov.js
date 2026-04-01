@@ -1,5 +1,5 @@
 if (typeof module !== 'undefined') {
-	const { coinFlip, choice, chance } = require('./cool.js');
+	// const { coinFlip, choice, chance } = require('./cool.js');
 }
 
 function Markov(params) {
